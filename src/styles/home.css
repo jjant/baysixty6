@@ -1,0 +1,464 @@
+@layer pages {
+	.hero {
+		position: relative;
+		background: #1d1d1d;
+	}
+
+	.hero__image {
+		width: 100%;
+		height: clamp(340px, 42vw, 580px);
+		object-fit: cover;
+		object-position: 50% 50%;
+	}
+
+	/* Text on dark plates over the photo, like the captions on the current slider. */
+	.hero__caption {
+		position: absolute;
+		inset: auto 0 clamp(18px, 3.5vw, 44px);
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+
+		& h1,
+		& p {
+			margin: 0;
+			padding: 8px 16px;
+			background: rgb(0 0 0 / 0.66);
+			color: #fff;
+		}
+
+		& h1 {
+			font-size: clamp(24px, 3.4vw, 42px);
+			text-transform: uppercase;
+		}
+
+		& p {
+			font-size: clamp(14px, 1.3vw, 16px);
+			line-height: 1.5;
+		}
+	}
+
+	.hero__actions {
+		display: flex;
+		gap: 10px;
+		margin-top: 8px;
+	}
+
+	.promos {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.promos__list {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+
+		& li + li {
+			border-left: 1px solid var(--line);
+		}
+
+		& a {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			height: 100%;
+			padding: 18px 20px;
+			color: var(--meta);
+			font-size: 13.5px;
+			line-height: 1.45;
+			text-decoration: none;
+		}
+
+		& li:first-child a {
+			padding-left: 0;
+		}
+
+		& strong {
+			color: var(--heading);
+			font-size: 18px;
+			font-stretch: 75%;
+			line-height: 1.25;
+		}
+
+		& em {
+			margin-top: auto;
+			padding-top: 8px;
+			color: var(--navy);
+			font-style: normal;
+			font-weight: 600;
+		}
+
+		& a:hover strong {
+			color: var(--navy);
+		}
+
+		& a:hover em {
+			text-decoration: underline;
+		}
+
+		@media (width < 900px) {
+			grid-template-columns: 1fr 1fr;
+
+			& li {
+				border-left: 0;
+				border-top: 1px solid var(--line);
+			}
+
+			& li:nth-child(-n + 2) {
+				border-top: 0;
+			}
+
+			& li:nth-child(even) {
+				border-left: 1px solid var(--line);
+			}
+
+			& li:nth-child(odd) a {
+				padding-left: 0;
+			}
+		}
+
+		@media (width < 520px) {
+			grid-template-columns: 1fr;
+
+			& li:nth-child(n) {
+				border-left: 0;
+			}
+
+			& li:nth-child(n + 2) {
+				border-top: 1px solid var(--line);
+			}
+
+			& li a {
+				padding: 14px 0;
+			}
+		}
+	}
+
+	.book-join {
+		display: grid;
+		grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+		gap: 44px;
+
+		@media (width < 990px) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 32px;
+		}
+	}
+
+	.book-join__more {
+		margin: 14px 0 0;
+		font-size: 14px;
+	}
+
+	.book-join__side {
+		display: grid;
+		align-content: start;
+		gap: 20px;
+	}
+
+	.callout,
+	.hours-card {
+		padding: 22px 24px 24px;
+		border: 1px solid var(--line);
+		font-size: 14.5px;
+
+		& h2 {
+			font-size: 22px;
+		}
+
+		& p:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.callout {
+		border-top: 3px solid var(--navy);
+
+		& h2 {
+			text-transform: uppercase;
+		}
+
+		& ul {
+			margin-bottom: 18px;
+			padding-left: 18px;
+			list-style: square;
+		}
+
+		& li::marker {
+			color: var(--teal);
+		}
+	}
+
+	.hours-card {
+		background: var(--paper-alt);
+	}
+
+	.hours-card__status {
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	/* Skate Park / Skate Academy / Skate Shop */
+	.doors {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px;
+		padding-top: 0;
+
+		@media (width < 800px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.door {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--line);
+		background: var(--paper);
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	a.door:hover {
+		border-color: var(--navy);
+		color: var(--text);
+
+		& strong {
+			color: var(--navy);
+		}
+
+		& em {
+			text-decoration: underline;
+		}
+	}
+
+	.door__image {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+
+	.door__body {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		gap: 2px;
+		padding: 16px 20px 18px;
+		font-size: 14.5px;
+
+		& strong {
+			font-size: 24px;
+			font-stretch: 75%;
+			line-height: 1.2;
+		}
+
+		& em {
+			margin-top: auto;
+			padding-top: 10px;
+			color: var(--navy);
+			font-size: 14px;
+			font-style: normal;
+			font-weight: 600;
+		}
+	}
+
+	.door--shop {
+		border-color: var(--navy);
+		background: var(--navy);
+		color: #dfe4f5;
+
+		& .door__body {
+			flex: none;
+			padding: 22px 24px 4px;
+		}
+
+		& strong {
+			color: #fff;
+		}
+
+		& ul {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			flex: 1;
+			align-content: start;
+			gap: 0 20px;
+			margin: 12px 24px 20px;
+		}
+
+		& li {
+			border-bottom: 1px solid rgb(255 255 255 / 0.18);
+		}
+
+		& li a {
+			display: block;
+			padding-block: 9px;
+			color: #fff;
+			font-size: 14.5px;
+			text-decoration: none;
+		}
+
+		& li a:hover {
+			text-decoration: underline;
+		}
+
+		& .button {
+			align-self: flex-start;
+			margin: 0 24px 24px;
+			border-color: #fff;
+		}
+	}
+
+	.learn {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+		align-items: start;
+		gap: 48px;
+
+		@media (width < 900px) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 28px;
+		}
+	}
+
+	.learn__intro .button {
+		margin-top: 6px;
+	}
+
+	/* New in the shop: names and prices, each a link to the product. */
+	.shop-list {
+		columns: 4 250px;
+		column-gap: 36px;
+
+		& li {
+			border-bottom: 1px solid var(--line);
+			break-inside: avoid;
+		}
+
+		& a {
+			display: flex;
+			justify-content: space-between;
+			gap: 14px;
+			padding-block: 9px;
+			color: var(--text);
+			font-size: 14px;
+			line-height: 1.4;
+			text-decoration: none;
+		}
+
+		& a:hover {
+			color: var(--navy);
+		}
+	}
+
+	.shop-list__price {
+		color: var(--ink);
+		font-weight: 700;
+	}
+
+	.nights {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+		align-items: start;
+		gap: 36px;
+		margin-top: 36px;
+
+		@media (width < 800px) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 24px;
+		}
+	}
+
+	.nights__image {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.nights .fine-print {
+		margin: 12px 0 0;
+	}
+
+	.find-us {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+		gap: 44px;
+
+		& address {
+			display: grid;
+			margin-bottom: 18px;
+		}
+
+		@media (width < 800px) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 28px;
+		}
+	}
+
+	.transport {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 8px 18px;
+		margin: 0 0 22px;
+
+		& dt {
+			color: var(--ink);
+			font-weight: 700;
+		}
+
+		& dd {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 6px;
+			margin: 0;
+		}
+	}
+
+	.tube-line {
+		padding: 1px 8px;
+		border-radius: 2px;
+		background: var(--line-colour);
+		color: var(--line-ink);
+		font-size: 12.5px;
+		font-weight: 700;
+	}
+
+	.map {
+		display: grid;
+		place-items: center;
+		min-height: 340px;
+		border: 1px solid var(--line);
+		background: var(--paper-alt);
+
+		& iframe {
+			width: 100%;
+			height: 100%;
+			min-height: 340px;
+			border: 0;
+		}
+	}
+
+	.about {
+		display: grid;
+		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+		gap: 48px;
+		font-size: 15px;
+
+		@media (width < 800px) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 28px;
+		}
+	}
+
+	.about__instagram {
+		align-self: start;
+		padding: 22px 24px 24px;
+		border: 1px solid var(--line);
+		background: var(--paper);
+
+		& h3 {
+			font-stretch: 100%;
+			font-size: 17px;
+		}
+	}
+}
