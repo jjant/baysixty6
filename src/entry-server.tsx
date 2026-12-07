@@ -1,7 +1,8 @@
 import { StrictMode } from "react";
 import { prerender } from "react-dom/static";
 import { App } from "./App.tsx";
-import type { Route } from "./routes.ts";
+import { Router } from "./router.tsx";
+import { href, type Route } from "./routes.ts";
 
 export { PAGE_ROUTES, pageKey, toPath } from "./routes.ts";
 
@@ -26,10 +27,16 @@ function splitHead(markup: string): RenderedPage {
 	return { head: tags.join("\n\t\t"), html };
 }
 
+/** The URL path a route is served at. Unknown URLs are answered with `404.html`. */
+const pathOf = (route: Route): string =>
+	route.name === "notFound" ? `${import.meta.env.BASE_URL}404.html` : href(route);
+
 export async function render(route: Route): Promise<RenderedPage> {
 	const { prelude } = await prerender(
 		<StrictMode>
-			<App route={route} />
+			<Router initialPath={pathOf(route)}>
+				<App />
+			</Router>
 		</StrictMode>,
 	);
 	const page = splitHead(await new Response(prelude).text());

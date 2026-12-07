@@ -126,6 +126,7 @@
 		}
 	}
 
+	.main-nav__link[aria-current="page"],
 	.main-nav__item:hover > .main-nav__link,
 	.main-nav__item:focus-within > .main-nav__link {
 		color: var(--navy);
@@ -170,6 +171,17 @@
 	.main-nav__item:focus-within > .main-nav__sub {
 		opacity: 1;
 		visibility: visible;
+	}
+
+	/* Just used: stay shut until the pointer has left. */
+	.main-nav__item[data-dismissed] > .main-nav__sub {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	.main-nav__sub [aria-current="page"] {
+		color: var(--navy);
+		font-weight: 600;
 	}
 
 	.masthead__tools {

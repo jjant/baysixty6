@@ -232,7 +232,7 @@
 	}
 }
 
-/* Cross-page fades in browsers that support them; plain navigation everywhere else. */
+/* Pages fade into each other where the browser supports it; plain navigation everywhere else. */
 @media (prefers-reduced-motion: no-preference) {
 	@view-transition {
 		navigation: auto;

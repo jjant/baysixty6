@@ -9,7 +9,8 @@ import { BookingPage } from "./pages/BookingPage.tsx";
 import { BookingsPage } from "./pages/BookingsPage.tsx";
 import { HomePage } from "./pages/HomePage.tsx";
 import { NotFoundPage } from "./pages/NotFoundPage.tsx";
-import type { Route } from "./routes.ts";
+import { useRoute } from "./router.tsx";
+import { pageKey, type Route } from "./routes.ts";
 
 function Page({ route }: { route: Route }) {
 	switch (route.name) {
@@ -24,7 +25,8 @@ function Page({ route }: { route: Route }) {
 	}
 }
 
-export function App({ route }: { route: Route }) {
+export function App() {
+	const route = useRoute();
 	const basketDialog = useRef<HTMLDialogElement>(null);
 	const openBasket = () => basketDialog.current?.showModal();
 
@@ -43,7 +45,8 @@ export function App({ route }: { route: Route }) {
 				<Page route={route} />
 			</main>
 			<Footer />
-			<BasketDialog ref={basketDialog} />
+			{/* Keyed by page, so the drawer never stays open over a page it was not opened on. */}
+			<BasketDialog key={pageKey(route)} ref={basketDialog} />
 		</BasketDialogContext>
 	);
 }

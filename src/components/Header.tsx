@@ -1,18 +1,35 @@
-import { useRef } from "react";
+import { type MouseEvent, useRef, useState } from "react";
 import { accountLinks, areaLinks, mainNav } from "../data/nav.ts";
 import { ACCOUNT_LINKS, INSTAGRAM, type NavItem } from "../data/site.ts";
 import { useBasket, useOpenBasket } from "../hooks/useBasket.ts";
 import { basketCount } from "../lib/basket.ts";
-import { href } from "../routes.ts";
+import { useCurrentHref, useRoute } from "../router.tsx";
+import { href, pageKey } from "../routes.ts";
 import { Icon } from "./Icon.tsx";
 import { OpenStatus } from "./OpenStatus.tsx";
+
+const clickedLink = (event: MouseEvent): boolean =>
+	event.target instanceof Element && event.target.closest("a") !== null;
+
+function NavLink({ item, className }: { item: NavItem; className?: string }) {
+	const current = useCurrentHref();
+	return (
+		<a
+			className={className}
+			href={item.href}
+			aria-current={item.href === current ? "page" : undefined}
+		>
+			{item.label}
+		</a>
+	);
+}
 
 function LinkList({ items, className }: { items: readonly NavItem[]; className: string }) {
 	return (
 		<ul className={className}>
 			{items.map((item) => (
 				<li key={item.label}>
-					<a href={item.href}>{item.label}</a>
+					<NavLink item={item} />
 				</li>
 			))}
 		</ul>
@@ -20,12 +37,28 @@ function LinkList({ items, className }: { items: readonly NavItem[]; className: 
 }
 
 function DesktopNav() {
+	const current = useCurrentHref();
+	// Submenus open on hover. Without a page load the pointer is still over the one that
+	// was just used, so it is kept shut until the pointer leaves.
+	const [dismissed, setDismissed] = useState<string | null>(null);
+
 	return (
 		<nav className="main-nav" aria-label="Main">
 			<ul className="main-nav__list">
 				{mainNav.map((item) => (
-					<li key={item.label} className="main-nav__item">
-						<a className="main-nav__link" href={item.href}>
+					// biome-ignore lint/a11y/useKeyWithClickEvents: the clicks come from the links inside, which a keyboard already activates
+					<li
+						key={item.label}
+						className="main-nav__item"
+						data-dismissed={dismissed === item.label ? "" : undefined}
+						onClick={(event) => clickedLink(event) && setDismissed(item.label)}
+						onPointerLeave={() => setDismissed(null)}
+					>
+						<a
+							className="main-nav__link"
+							href={item.href}
+							aria-current={item.href === current ? "page" : undefined}
+						>
 							{item.label}
 							{item.children && <Icon name="chevron" size={12} />}
 						</a>
@@ -39,7 +72,14 @@ function DesktopNav() {
 
 function MobileMenu({ ref }: { ref: React.RefObject<HTMLDialogElement | null> }) {
 	return (
-		<dialog className="mobile-menu" ref={ref} aria-label="Menu">
+		// biome-ignore lint/a11y/useKeyWithClickEvents: the clicks come from the links inside, which a keyboard already activates
+		<dialog
+			className="mobile-menu"
+			ref={ref}
+			aria-label="Menu"
+			// Following a link no longer loads a new document, so the menu closes itself.
+			onClick={(event) => clickedLink(event) && ref.current?.close()}
+		>
 			<div className="mobile-menu__head">
 				<span className="logo">BAYSIXTY6</span>
 				<button
@@ -66,7 +106,7 @@ function MobileMenu({ ref }: { ref: React.RefObject<HTMLDialogElement | null> })
 							</li>
 						) : (
 							<li key={item.label}>
-								<a href={item.href}>{item.label}</a>
+								<NavLink item={item} />
 							</li>
 						),
 					)}
@@ -78,6 +118,7 @@ function MobileMenu({ ref }: { ref: React.RefObject<HTMLDialogElement | null> })
 }
 
 export function Header() {
+	const route = useRoute();
 	const menu = useRef<HTMLDialogElement>(null);
 	const openBasket = useOpenBasket();
 	const count = basketCount(useBasket());
@@ -124,7 +165,7 @@ export function Header() {
 					</div>
 				</div>
 			</div>
-			<MobileMenu ref={menu} />
+			<MobileMenu key={pageKey(route)} ref={menu} />
 		</header>
 	);
 }

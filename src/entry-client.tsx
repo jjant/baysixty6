@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App.tsx";
+import { Router } from "./router.tsx";
 import { matchLocation, pageKey } from "./routes.ts";
 import "./styles/base.css";
 import "./styles/header.css";
@@ -24,10 +25,13 @@ function removePrerenderedHead(): void {
 const root = document.getElementById("root");
 if (!root) throw new Error("The page is missing its #root element");
 
-const route = matchLocation(window.location.pathname);
+const path = window.location.pathname;
+const route = matchLocation(path);
 const app = (
 	<StrictMode>
-		<App route={route} />
+		<Router initialPath={path}>
+			<App />
+		</Router>
 	</StrictMode>
 );
 
