@@ -270,7 +270,7 @@ function About() {
 						and backgrounds top class sporting and recreational facilities where they can mix and
 						socialise in a safe, supervised environment.
 					</p>
-					<a href={link("/charity/")}>Read more</a>
+					<a href={link("/charity/")}>Read more about our community work</a>
 				</div>
 				<div className="about__instagram">
 					<h3>@baysixty6_skatepark</h3>
