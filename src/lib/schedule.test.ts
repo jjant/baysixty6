@@ -31,6 +31,18 @@ describe("opening hours", () => {
 		expect(hoursOn(december(18))?.close).toBe(at(21));
 	});
 
+	it("closes for Notting Hill Carnival, the August Bank Holiday Sunday and Monday", () => {
+		expect(hoursOn({ year: 2026, month: 8, day: 30 })).toBeNull();
+		expect(hoursOn({ year: 2026, month: 8, day: 31 })).toBeNull();
+		expect(hoursOn({ year: 2025, month: 8, day: 24 })).toBeNull();
+		expect(hoursOn({ year: 2025, month: 8, day: 25 })).toBeNull();
+		// The Saturday before, the Tuesday after and other August weekends are ordinary days.
+		expect(hoursOn({ year: 2026, month: 8, day: 29 })).not.toBeNull();
+		expect(hoursOn({ year: 2026, month: 9, day: 1 })).not.toBeNull();
+		expect(hoursOn({ year: 2026, month: 8, day: 23 })).not.toBeNull();
+		expect(hoursOn({ year: 2026, month: 8, day: 24 })).not.toBeNull();
+	});
+
 	it("closes over Christmas and on New Year's Day", () => {
 		expect(hoursOn(december(25))).toBeNull();
 		expect(hoursOn({ year: 2027, month: 1, day: 1 })).toBeNull();

@@ -40,9 +40,21 @@ export const WEEKLY_HOURS = {
 	sun: { open: at(10), close: at(21) },
 } as const satisfies Record<Weekday, Hours>;
 
-/** Christmas Eve, Christmas Day, Boxing Day and New Year's Day. */
-export const isClosedDay = ({ month, day }: CalendarDate): boolean =>
-	(month === 12 && day >= 24 && day <= 26) || (month === 1 && day === 1);
+/**
+ * Notting Hill Carnival runs past the door on the Sunday and Monday of the August
+ * Bank Holiday weekend: the last Monday of August and the day before it.
+ */
+function isCarnival(date: CalendarDate): boolean {
+	const weekday = weekdayOf(date);
+	if (weekday === "mon") return date.month === 8 && isLastOfMonth(date);
+	return weekday === "sun" && isCarnival(addDays(date, 1));
+}
+
+/** Christmas Eve, Christmas Day, Boxing Day, New Year's Day and Notting Hill Carnival. */
+export const isClosedDay = (date: CalendarDate): boolean =>
+	(date.month === 12 && date.day >= 24 && date.day <= 26) ||
+	(date.month === 1 && date.day === 1) ||
+	isCarnival(date);
 
 /** Girls Night (first Friday), Queer + Transkaters Night (second) and Old Man Nite (last) run to 10pm. */
 const isLateFriday = (date: CalendarDate): boolean =>
