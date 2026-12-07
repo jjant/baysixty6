@@ -1,4 +1,4 @@
-import { BOOKING_SLUGS, type BookingSlug, bookable, isBookingSlug } from "./data/bookings.ts";
+import { BOOKING_SLUGS, type BookingSlug, bookable } from "./data/bookings.ts";
 
 export type Route =
 	| { readonly name: "home" }
@@ -9,17 +9,30 @@ export type Route =
 /** Every route that has a page of its own on disk. */
 export type PageRoute = Exclude<Route, { name: "notFound" }>;
 
-/** Path below the site root, always ending in a slash so it maps to a directory index. */
+/**
+ * Path below the site root, always ending in a slash so it maps to a directory index.
+ * Paths are the ones baysixty6.com already uses, so links and search rankings carry over.
+ */
 export function toPath(route: PageRoute): string {
 	switch (route.name) {
 		case "home":
 			return "";
 		case "bookings":
-			return "book/";
+			return "product-category/bookings/";
 		case "booking":
-			return `book/${route.slug}/`;
+			return `product/${route.slug}/`;
 	}
 }
+
+export const PAGE_ROUTES: readonly PageRoute[] = [
+	{ name: "home" },
+	{ name: "bookings" },
+	...BOOKING_SLUGS.map((slug) => ({ name: "booking", slug }) as const),
+];
+
+const pagesByPath: ReadonlyMap<string, PageRoute> = new Map(
+	PAGE_ROUTES.map((route) => [toPath(route), route]),
+);
 
 /** Identifies which page a prerendered HTML file holds, so the client hydrates the right one. */
 export const pageKey = (route: Route): string =>
@@ -33,11 +46,8 @@ export function matchRoute(pathname: string): Route {
 	const segments = pathname
 		.split("/")
 		.filter((segment) => segment !== "" && segment !== "index.html");
-	const [first, second, ...rest] = segments;
-	if (first === undefined) return { name: "home" };
-	if (first !== "book" || rest.length > 0) return { name: "notFound" };
-	if (second === undefined) return { name: "bookings" };
-	return isBookingSlug(second) ? { name: "booking", slug: second } : { name: "notFound" };
+	const path = segments.length === 0 ? "" : `${segments.join("/")}/`;
+	return pagesByPath.get(path) ?? { name: "notFound" };
 }
 
 /** Turn `location.pathname` into a route, dropping the deployment base. */
@@ -47,12 +57,6 @@ export function matchLocation(pathname: string): Route {
 	// `/baysixty6` without the trailing slash is still the home page.
 	return `${pathname}/` === base ? { name: "home" } : { name: "notFound" };
 }
-
-export const PAGE_ROUTES: readonly PageRoute[] = [
-	{ name: "home" },
-	{ name: "bookings" },
-	...BOOKING_SLUGS.map((slug) => ({ name: "booking", slug }) as const),
-];
 
 export interface PageMeta {
 	readonly title: string;
