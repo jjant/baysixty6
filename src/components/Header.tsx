@@ -4,7 +4,7 @@ import { ACCOUNT_LINKS, INSTAGRAM, type NavItem } from "../data/site.ts";
 import { useBasket, useOpenBasket } from "../hooks/useBasket.ts";
 import { basketCount } from "../lib/basket.ts";
 import { useCurrentHref, useRoute } from "../router.tsx";
-import { href, pageKey } from "../routes.ts";
+import { href, pageKey, type Route } from "../routes.ts";
 import { Icon } from "./Icon.tsx";
 import { OpenStatus } from "./OpenStatus.tsx";
 
@@ -36,7 +36,15 @@ function LinkList({ items, className }: { items: readonly NavItem[]; className: 
 	);
 }
 
+/** Whether the page on screen belongs under this top-level menu item. */
+function inSection(item: NavItem, route: Route, current: string | null): boolean {
+	if (current === null) return false;
+	if (route.name === "booking") return item.href === href({ name: "bookings" });
+	return item.href === current || (item.children?.some((child) => child.href === current) ?? false);
+}
+
 function DesktopNav() {
+	const route = useRoute();
 	const current = useCurrentHref();
 	// Submenus open on hover. Without a page load the pointer is still over the one that
 	// was just used, so it is kept shut until the pointer leaves.
@@ -50,6 +58,7 @@ function DesktopNav() {
 					<li
 						key={item.label}
 						className="main-nav__item"
+						data-active={inSection(item, route, current) ? "" : undefined}
 						data-dismissed={dismissed === item.label ? "" : undefined}
 						onClick={(event) => clickedLink(event) && setDismissed(item.label)}
 						onPointerLeave={() => setDismissed(null)}

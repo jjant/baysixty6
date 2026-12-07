@@ -126,7 +126,7 @@
 		}
 	}
 
-	.main-nav__link[aria-current="page"],
+	.main-nav__item[data-active] > .main-nav__link,
 	.main-nav__item:hover > .main-nav__link,
 	.main-nav__item:focus-within > .main-nav__link {
 		color: var(--navy);
