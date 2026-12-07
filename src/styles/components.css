@@ -1,0 +1,466 @@
+@layer components {
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 11px 18px;
+		border: 1px solid var(--navy);
+		border-bottom-color: var(--navy-dark);
+		border-radius: var(--radius);
+		background: var(--navy);
+		color: #fff;
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.button:hover {
+		border-color: var(--navy-dark);
+		background: var(--navy-dark);
+		color: #fff;
+	}
+
+	.button--light {
+		border-color: #c9cfe3;
+		background: var(--paper);
+		color: var(--navy);
+	}
+
+	.button--light:hover {
+		border-color: var(--navy);
+		background: var(--paper);
+		color: var(--navy-dark);
+	}
+
+	.button--small {
+		padding: 7px 13px;
+		font-size: 13px;
+	}
+
+	.button--wide {
+		width: 100%;
+		padding-block: 13px;
+		font-size: 15px;
+	}
+
+	.link-button {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--navy);
+		font-size: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+		cursor: pointer;
+	}
+
+	/* Title, then a hairline running to the edge: how sections are titled on the current site. */
+	.section-heading {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: 20px;
+
+		& h2 {
+			margin: 0;
+		}
+	}
+
+	.section-heading__rule {
+		flex: 1;
+		min-width: 24px;
+		height: 1px;
+		background: var(--line);
+	}
+
+	.section-heading__action {
+		font-size: 13px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	@media (width < 640px) {
+		.section-heading {
+			align-items: baseline;
+			justify-content: space-between;
+
+			& h2 {
+				font-size: 22px;
+			}
+		}
+
+		.section-heading__rule {
+			display: none;
+		}
+	}
+
+	.breadcrumb {
+		margin-bottom: 14px;
+		color: var(--meta);
+		font-size: 12.5px;
+
+		& ol {
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		& li + li::before {
+			content: "/";
+			margin-inline: 7px;
+			color: #bdbdbd;
+		}
+
+		& a {
+			color: inherit;
+		}
+	}
+
+	/* "Next 24 hours" */
+	.sessions {
+		min-height: 300px;
+	}
+
+	.sessions--pending {
+		display: grid;
+		place-items: center;
+		border: 1px solid var(--line);
+		color: var(--meta);
+		font-size: 14px;
+		text-align: center;
+
+		& p {
+			margin: 0;
+			padding: 20px;
+		}
+	}
+
+	.sessions__day + .sessions__day {
+		margin-top: 22px;
+	}
+
+	.sessions__day h3 {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+		margin-bottom: 8px;
+		font-size: 19px;
+
+		& small {
+			color: var(--meta);
+			font-stretch: 100%;
+			font-weight: 400;
+		}
+	}
+
+	.session {
+		display: grid;
+		grid-template-columns: 9.5em 1fr auto auto;
+		align-items: center;
+		gap: 4px 16px;
+		padding: 10px 14px 10px 12px;
+		border: 1px solid var(--line);
+		border-left: 4px solid var(--session-colour);
+		background: var(--paper);
+
+		& + & {
+			margin-top: -1px;
+		}
+	}
+
+	.session__time {
+		color: var(--ink);
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.session__name {
+		min-width: 0;
+
+		& a {
+			color: var(--ink);
+			font-weight: 600;
+			text-decoration: none;
+		}
+
+		& a:hover {
+			color: var(--navy);
+			text-decoration: underline;
+		}
+
+		& small {
+			display: block;
+			color: var(--meta);
+		}
+	}
+
+	.session__left {
+		color: var(--meta);
+		font-size: 13px;
+		white-space: nowrap;
+	}
+
+	.session__left--low {
+		color: #b3401a;
+		font-weight: 600;
+	}
+
+	@media (width < 640px) {
+		.session {
+			grid-template-columns: 1fr auto;
+		}
+
+		.session__name {
+			grid-row: 2;
+		}
+
+		.session__left {
+			grid-row: 1;
+			grid-column: 2;
+			text-align: right;
+		}
+	}
+
+	/* Rows of name + price: lessons, regular nights. */
+	.price-list {
+		border: 1px solid var(--line);
+		background: var(--paper);
+
+		& li + li {
+			border-top: 1px solid var(--line);
+		}
+
+		& a {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			padding: 12px 18px;
+			text-decoration: none;
+		}
+
+		& a:hover {
+			background: var(--paper-alt);
+		}
+
+		& a:hover strong {
+			color: var(--navy);
+		}
+
+		& strong {
+			display: block;
+			font-weight: 600;
+		}
+
+		& small {
+			display: block;
+			color: var(--meta);
+		}
+	}
+
+	.price-list__price {
+		color: var(--navy);
+		font-size: 19px;
+		font-stretch: 75%;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.price-list--columns {
+		margin-bottom: 40px;
+
+		@media (width >= 800px) {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+
+			& li {
+				border-top: 0;
+				border-bottom: 1px solid var(--line);
+			}
+
+			& li:nth-child(odd) {
+				border-right: 1px solid var(--line);
+			}
+
+			& li:nth-last-child(-n + 2) {
+				border-bottom: 0;
+			}
+		}
+	}
+
+	/* The weekly schedule */
+	.timetable {
+		overflow-x: auto;
+		border: 1px solid var(--line);
+		background: var(--paper);
+
+		& table {
+			width: 100%;
+			min-width: 780px;
+			border-collapse: collapse;
+			font-size: 13.5px;
+		}
+
+		& th,
+		& td {
+			padding: 11px 12px;
+			border-bottom: 1px solid var(--line);
+			text-align: center;
+		}
+
+		& tbody tr:last-child > * {
+			border-bottom: 0;
+		}
+
+		& thead th {
+			color: var(--heading);
+			font-size: 15px;
+			font-stretch: 75%;
+		}
+
+		& tbody th {
+			border-left: 4px solid var(--session-colour);
+			font-weight: 600;
+			text-align: left;
+			white-space: nowrap;
+
+			& a {
+				color: var(--ink);
+				text-decoration: none;
+			}
+
+			& a:hover {
+				color: var(--navy);
+				text-decoration: underline;
+			}
+
+			& small {
+				display: block;
+				color: var(--meta);
+				font-weight: 400;
+			}
+		}
+	}
+
+	.timetable__on {
+		background: color-mix(in srgb, var(--session-colour) 9%, white);
+		color: var(--ink);
+		white-space: nowrap;
+	}
+
+	.timetable__off {
+		background: var(--paper-alt);
+	}
+
+	/* Cards linking to a bookable session or lesson */
+	.booking-cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		gap: 16px;
+	}
+
+	.booking-card {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 16px 18px 14px;
+		border: 1px solid var(--line);
+		border-top: 4px solid var(--session-colour);
+		background: var(--paper);
+		color: var(--text);
+		font-size: 14px;
+		text-decoration: none;
+
+		& strong {
+			font-size: 19px;
+			font-stretch: 75%;
+			line-height: 1.25;
+		}
+	}
+
+	.booking-card:hover {
+		border-color: var(--session-colour);
+		color: var(--text);
+
+		& strong {
+			color: var(--navy);
+		}
+	}
+
+	.booking-card__group {
+		color: var(--meta);
+		font-size: 12.5px;
+	}
+
+	.booking-card__price {
+		margin-top: auto;
+		padding-top: 10px;
+		color: var(--navy);
+		font-size: 22px;
+		font-stretch: 75%;
+		font-weight: 700;
+	}
+
+	/* The basket drawer */
+	.basket__empty {
+		padding-block: 24px;
+		border-block: 1px solid var(--line);
+	}
+
+	.basket__lines {
+		border-top: 1px solid var(--line);
+	}
+
+	.basket__line {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding-block: 14px;
+		border-bottom: 1px solid var(--line);
+
+		& p {
+			margin: 0;
+		}
+	}
+
+	.basket__title {
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	.basket__meta,
+	.basket__official {
+		color: var(--meta);
+		font-size: 13px;
+	}
+
+	.basket__side {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 4px;
+		font-size: 13px;
+	}
+
+	.basket__price {
+		color: var(--ink);
+		font-size: 16px;
+		font-weight: 700;
+	}
+
+	.basket__total {
+		display: flex;
+		justify-content: space-between;
+		margin: 14px 0;
+		font-size: 18px;
+	}
+
+	.basket__note {
+		margin-top: 18px;
+		padding: 10px 12px;
+		background: var(--paper-alt);
+		color: var(--meta);
+		font-size: 13px;
+	}
+}

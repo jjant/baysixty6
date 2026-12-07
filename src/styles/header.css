@@ -1,0 +1,385 @@
+@layer layout {
+	/* The thin top bar scrolls away; the masthead with the menu stays. */
+	.site-header {
+		position: sticky;
+		top: calc(-1 * var(--topbar-height));
+		z-index: 20;
+		border-bottom: 1px solid var(--line);
+		background: var(--paper);
+	}
+
+	.topbar {
+		border-bottom: 1px solid var(--line);
+		color: var(--meta);
+		font-size: 12px;
+	}
+
+	.topbar__inner {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		height: calc(var(--topbar-height) - 1px);
+	}
+
+	.topbar__social {
+		display: flex;
+		color: inherit;
+	}
+
+	.topbar__links {
+		display: flex;
+
+		& li + li::before {
+			content: "|";
+			margin-inline: 8px;
+			color: #c8c8c8;
+		}
+
+		& a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		& a:hover {
+			color: var(--navy);
+		}
+	}
+
+	.topbar__links--account {
+		margin-left: auto;
+	}
+
+	.open-status {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 17ch;
+		white-space: nowrap;
+	}
+
+	.open-status__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #b3b3b3;
+	}
+
+	.open-status--open .open-status__dot {
+		background: var(--open);
+	}
+
+	.masthead__inner {
+		display: flex;
+		align-items: center;
+		height: var(--masthead-height);
+	}
+
+	.logo {
+		color: #000;
+		font-size: 34px;
+		font-stretch: 75%;
+		font-weight: 800;
+		letter-spacing: -0.01em;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	.logo:hover {
+		color: #000;
+	}
+
+	.main-nav {
+		align-self: stretch;
+		margin-left: auto;
+	}
+
+	.main-nav__list {
+		display: flex;
+		height: 100%;
+	}
+
+	.main-nav__item {
+		position: relative;
+		display: flex;
+	}
+
+	.main-nav__link {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding-inline: 13px;
+		color: #000;
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: none;
+
+		/* The underline that slides in under the hovered item, as in the current menu. */
+		&::after {
+			content: "";
+			position: absolute;
+			inset: auto 13px -1px;
+			height: 2px;
+			background: var(--navy);
+			opacity: 0;
+			transition: opacity 0.15s;
+		}
+	}
+
+	.main-nav__item:hover > .main-nav__link,
+	.main-nav__item:focus-within > .main-nav__link {
+		color: var(--navy);
+
+		&::after {
+			opacity: 1;
+		}
+	}
+
+	.main-nav__sub {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		min-width: 230px;
+		padding-block: 6px;
+		border: 1px solid var(--line);
+		border-top: 2px solid var(--navy);
+		background: var(--paper);
+		box-shadow: 0 8px 15px rgb(0 0 0 / 0.1);
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 0.15s,
+			visibility 0.15s;
+
+		& a {
+			display: block;
+			padding: 8px 15px;
+			color: var(--meta);
+			font-size: 13px;
+			text-decoration: none;
+		}
+
+		& a:hover,
+		& a:focus-visible {
+			background: var(--paper-alt);
+			color: var(--ink);
+		}
+	}
+
+	.main-nav__item:hover > .main-nav__sub,
+	.main-nav__item:focus-within > .main-nav__sub {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.masthead__tools {
+		display: flex;
+		align-items: center;
+		margin-left: 8px;
+	}
+
+	.icon-button {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: #000;
+		cursor: pointer;
+	}
+
+	.icon-button:hover {
+		color: var(--navy);
+	}
+
+	.icon-button__badge {
+		position: absolute;
+		top: 2px;
+		right: 0;
+		min-width: 17px;
+		padding-inline: 4px;
+		border-radius: 9px;
+		background: var(--navy);
+		color: #fff;
+		font-size: 11px;
+		font-weight: 700;
+		line-height: 17px;
+		text-align: center;
+	}
+
+	.masthead__menu {
+		display: none;
+	}
+
+	/* Same breakpoint as the current theme: below it the menu moves into a drawer. */
+	@media (width < 990px) {
+		:root {
+			--masthead-height: 64px;
+		}
+
+		.main-nav,
+		.topbar__links--areas {
+			display: none;
+		}
+
+		.masthead__tools {
+			margin-left: auto;
+		}
+
+		.masthead__menu {
+			display: grid;
+		}
+
+		.logo {
+			font-size: 28px;
+		}
+	}
+
+	@media (width < 560px) {
+		.topbar__links--account li:nth-child(2) {
+			display: none;
+		}
+
+		.topbar__social {
+			display: none;
+		}
+	}
+
+	/* Drawers: the mobile menu and the basket share one shape. */
+	.mobile-menu,
+	.basket {
+		width: min(380px, 100vw);
+		max-width: none;
+		height: 100dvh;
+		max-height: none;
+		margin: 0 0 0 auto;
+		padding: 0 22px 22px;
+		border: 0;
+		border-left: 1px solid var(--line);
+		background: var(--paper);
+		color: var(--text);
+		overflow-y: auto;
+
+		&::backdrop {
+			background: rgb(0 0 0 / 0.5);
+		}
+	}
+
+	.mobile-menu__head,
+	.basket__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 64px;
+		margin-inline: -8px 0;
+		padding-left: 8px;
+
+		& h2 {
+			margin: 0;
+		}
+	}
+
+	.mobile-menu__list {
+		border-top: 1px solid var(--line);
+
+		& > li {
+			border-bottom: 1px solid var(--line);
+		}
+
+		& > li > a,
+		& summary {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding-block: 13px;
+			color: var(--ink);
+			font-weight: 600;
+			text-decoration: none;
+			cursor: pointer;
+		}
+
+		& summary::-webkit-details-marker {
+			display: none;
+		}
+
+		& details[open] summary .icon {
+			rotate: 180deg;
+		}
+	}
+
+	.mobile-menu__sub {
+		padding-bottom: 10px;
+
+		& a {
+			display: block;
+			padding: 7px 0 7px 14px;
+			color: var(--text);
+			font-size: 15px;
+			text-decoration: none;
+		}
+	}
+
+	.mobile-menu__account {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 18px;
+		margin-top: 18px;
+		font-size: 14px;
+	}
+
+	.site-footer {
+		padding-block: 22px;
+		background: var(--socket);
+		color: #c9c9c9;
+		font-size: 12.5px;
+
+		& a {
+			color: #fff;
+			text-decoration: none;
+		}
+
+		& a:hover {
+			text-decoration: underline;
+		}
+	}
+
+	.site-footer__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px 24px;
+
+		& p {
+			margin: 0;
+		}
+	}
+
+	.site-footer__links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 16px;
+	}
+
+	.site-footer__small {
+		margin-top: 16px;
+		padding-top: 14px;
+		border-top: 1px solid #4a4a4a;
+		color: #a9a9a9;
+		font-size: 12px;
+
+		& p {
+			max-width: 110ch;
+			margin: 0 0 4px;
+		}
+
+		& a {
+			color: #d9d9d9;
+			text-decoration: underline;
+		}
+	}
+}
