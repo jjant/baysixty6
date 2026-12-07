@@ -19,12 +19,12 @@ The look follows the current site on purpose: white background, the navy buttons
 
 The current home page, as loaded in December 2026:
 
-| | Current site | This prototype |
-| --- | --- | --- |
-| HTML for the home page | 383 KB | 35 KB |
-| Script tags | 80 (54 external files) | 1 |
-| Images | 120, of which 32 load lazily | 4, all but the hero lazy, in AVIF and WebP (no product photos yet) |
-| Stylesheet | theme plus one per plugin | one file, 23 KB (5.5 KB gzipped) |
+|                        | Current site                 | This prototype                                                     |
+| ---------------------- | ---------------------------- | ------------------------------------------------------------------ |
+| HTML for the home page | 383 KB                       | 35 KB                                                              |
+| Script tags            | 80 (54 external files)       | 1                                                                  |
+| Images                 | 120, of which 32 load lazily | 4, all but the hero lazy, in AVIF and WebP (no product photos yet) |
+| Stylesheet             | theme plus one per plugin    | one file, 23 KB (5.5 KB gzipped)                                   |
 
 Most of that weight comes from the page builder, the slider, the booking calendar and the shop plugin each shipping their own scripts and styles to every page, whether the page uses them or not.
 

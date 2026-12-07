@@ -1,7 +1,7 @@
 pre-commit:
   jobs:
     - name: biome
-      glob: "*.{ts,tsx,css,json,html}"
+      glob: "*.{ts,tsx,css,json,html,md}"
       run: pnpm biome check --no-errors-on-unmatched {staged_files}
 
 commit-msg:
