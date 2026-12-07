@@ -1,11 +1,22 @@
+import { link, localise } from "../links.ts";
 import { href } from "../routes.ts";
-import { ACCOUNT_LINKS, MAIN_NAV, type NavItem } from "./site.ts";
+import { ACCOUNT_LINKS, FOOTER_LINKS, MAIN_NAV, type NavItem, official } from "./site.ts";
 
 const bookings = href({ name: "bookings" });
 
-/** The park's menu, with the booking pages this prototype rebuilds swapped in. */
-const [info, ...rest] = MAIN_NAV;
+/** The official list of bookable lessons; its counterpart here is a section of the bookings page. */
+const BOOK_LESSONS = official("/product-category/bookings/skate-academy/");
 
+/** Keep a link inside this site when the page it points at has been rebuilt here. */
+const local = (item: NavItem): NavItem => ({
+	label: item.label,
+	href: item.href === BOOK_LESSONS ? `${bookings}#skate-academy` : localise(item.href),
+	...(item.children === undefined ? {} : { children: item.children.map(local) }),
+});
+
+const [info, ...rest] = MAIN_NAV.map(local);
+
+/** The park's menu, with a Bookings entry added for the pages rebuilt here. */
 export const mainNav: readonly NavItem[] = [
 	...(info ? [info] : []),
 	{
@@ -21,13 +32,12 @@ export const mainNav: readonly NavItem[] = [
 	...rest,
 ];
 
+export const footerLinks: readonly NavItem[] = FOOTER_LINKS.map(local);
+
 export const areaLinks: readonly NavItem[] = [
 	{ label: "Skate Park", href: `${bookings}#skate-park` },
 	{ label: "Skate Academy", href: `${bookings}#skate-academy` },
-	{
-		label: "Skate Shop",
-		href: MAIN_NAV.find((item) => item.label === "Skate Shop")?.href ?? bookings,
-	},
+	{ label: "Skate Shop", href: link("/shop/") },
 ];
 
 export const accountLinks: readonly NavItem[] = [

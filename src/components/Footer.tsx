@@ -1,5 +1,6 @@
+import { footerLinks } from "../data/nav.ts";
 import { photos } from "../data/photos.ts";
-import { FOOTER_LINKS, INSTAGRAM, OFFICIAL_SITE } from "../data/site.ts";
+import { INSTAGRAM, OFFICIAL_SITE } from "../data/site.ts";
 import { Icon } from "./Icon.tsx";
 
 export function Footer() {
@@ -8,7 +9,7 @@ export function Footer() {
 			<div className="container site-footer__inner">
 				<p className="site-footer__copyright">© Copyright – BAYSIXTY6 LIMITED</p>
 				<ul className="site-footer__links">
-					{FOOTER_LINKS.map((link) => (
+					{footerLinks.map((link) => (
 						<li key={link.label}>
 							<a href={link.href}>{link.label}</a>
 						</li>
