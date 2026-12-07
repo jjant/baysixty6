@@ -10,6 +10,13 @@ describe("routes", () => {
 		expect(matchRoute("product/day-session")).toEqual({ name: "booking", slug: "day-session" });
 	});
 
+	it("serves the information pages from the paths the park already uses", () => {
+		expect(matchRoute("find-us/")).toEqual({ name: "page", id: "find-us" });
+		expect(matchRoute("find-us/opening-times/")).toEqual({ name: "page", id: "opening-times" });
+		expect(matchRoute("charity/")).toEqual({ name: "page", id: "community" });
+		expect(toPath({ name: "page", id: "skate-academy" })).toBe("skate-academy/");
+	});
+
 	it("sends everything else to the not found page", () => {
 		expect(matchRoute("product/surf-lesson/")).toEqual({ name: "notFound" });
 		expect(matchRoute("product/day-session/extra/")).toEqual({ name: "notFound" });

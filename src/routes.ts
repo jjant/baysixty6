@@ -1,9 +1,11 @@
 import { BOOKING_SLUGS, type BookingSlug, bookable } from "./data/bookings.ts";
+import { PAGE_IDS, type PageId, pages } from "./data/pages.ts";
 
 export type Route =
 	| { readonly name: "home" }
 	| { readonly name: "bookings" }
 	| { readonly name: "booking"; readonly slug: BookingSlug }
+	| { readonly name: "page"; readonly id: PageId }
 	| { readonly name: "notFound" };
 
 /** Every route that has a page of its own on disk. */
@@ -21,6 +23,8 @@ export function toPath(route: PageRoute): string {
 			return "product-category/bookings/";
 		case "booking":
 			return `product/${route.slug}/`;
+		case "page":
+			return pages[route.id].path;
 	}
 }
 
@@ -28,6 +32,7 @@ export const PAGE_ROUTES: readonly PageRoute[] = [
 	{ name: "home" },
 	{ name: "bookings" },
 	...BOOKING_SLUGS.map((slug) => ({ name: "booking", slug }) as const),
+	...PAGE_IDS.map((id) => ({ name: "page", id }) as const),
 ];
 
 const pagesByPath: ReadonlyMap<string, PageRoute> = new Map(
@@ -81,6 +86,10 @@ export function pageMeta(route: Route): PageMeta {
 		case "booking": {
 			const { title, summary } = bookable(route.slug);
 			return { title: `${title} – ${SITE_NAME}`, description: summary };
+		}
+		case "page": {
+			const { title, description } = pages[route.id];
+			return { title: `${title} – ${SITE_NAME}`, description };
 		}
 		case "notFound":
 			return { title: `Page not found – ${SITE_NAME}`, description: "This page does not exist." };

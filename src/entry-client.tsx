@@ -8,6 +8,7 @@ import "./styles/header.css";
 import "./styles/components.css";
 import "./styles/home.css";
 import "./styles/booking.css";
+import "./styles/pages.css";
 
 /** Drop the `<head>` tags of whichever page the HTML was built for; React adds this route's own. */
 function removePrerenderedHead(): void {

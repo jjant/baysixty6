@@ -1,27 +1,18 @@
 import { JsonLd } from "../components/JsonLd.tsx";
-import { MapEmbed } from "../components/MapEmbed.tsx";
+import { LessonList } from "../components/LessonList.tsx";
+import { DIRECTIONS_URL, ParkAddress, ParkMap, Transport } from "../components/Location.tsx";
 import { OpenStatus } from "../components/OpenStatus.tsx";
 import { Picture } from "../components/Picture.tsx";
+import { RegularNights } from "../components/RegularNights.tsx";
 import { SectionHeading } from "../components/SectionHeading.tsx";
 import { SessionList } from "../components/SessionList.tsx";
 import { Timetable } from "../components/Timetable.tsx";
 import { absoluteUrl } from "../config.ts";
-import { type BookingSlug, bookable } from "../data/bookings.ts";
 import { photos } from "../data/photos.ts";
-import {
-	ACCOUNT_LINKS,
-	ADDRESS,
-	ADDRESS_LINES,
-	INSTAGRAM,
-	NEW_IN_SHOP,
-	official,
-	PROMOS,
-	REGULAR_NIGHTS,
-	SHOP_CATEGORIES,
-	TRANSPORT,
-} from "../data/site.ts";
+import { ACCOUNT_LINKS, INSTAGRAM, NEW_IN_SHOP, PROMOS, SHOP_CATEGORIES } from "../data/site.ts";
 import { formatPrice } from "../lib/money.ts";
 import { parkSchema, siteSchema } from "../lib/structured-data.ts";
+import { link } from "../links.ts";
 import { href, pageMeta, SITE_NAME } from "../routes.ts";
 
 const page = {
@@ -163,56 +154,12 @@ function Doors() {
 						</li>
 					))}
 				</ul>
-				<a className="button button--light" href={official("/shop/")}>
+				<a className="button button--light" href={link("/shop/")}>
 					All Skate Shop
 				</a>
 			</div>
 		</section>
 	);
-}
-
-const LESSONS: readonly {
-	readonly name: string;
-	readonly price: string;
-	readonly href: string;
-	readonly detail: string;
-}[] = [
-	lesson("one-to-one-skateboard-lesson"),
-	{
-		name: "One to One Inline Lesson",
-		price: "From £50",
-		href: official("/product/one-to-one-inline-lesson/"),
-		detail: "One hour with one instructor",
-	},
-	{
-		name: "10 for 9 One to One Skateboard Lessons",
-		price: "£450 – £900",
-		href: official("/product/10-for-9-one-to-one-skateboard-lessons/"),
-		detail: "Ten lessons for the price of nine",
-	},
-	lesson("group-skateboard-lesson-adult-beginners"),
-	{
-		name: "Skate Camp Day Pass",
-		price: "£50",
-		href: official("/product/skate-camp-day-pass/"),
-		detail: "Christmas camp: 17–18 and 21–23 December",
-	},
-	{
-		name: "Free Girls Skateboard Session",
-		price: "Free",
-		href: official("/product/free-girls-skateboard-session/"),
-		detail: "Girls Night, first Friday of the month",
-	},
-];
-
-function lesson(slug: BookingSlug) {
-	const item = bookable(slug);
-	return {
-		name: item.title,
-		price: `${item.priceIsFrom ? "From " : ""}${formatPrice(item.price)}`,
-		href: href({ name: "booking", slug }),
-		detail: item.when,
-	};
 }
 
 function LearnToSkate() {
@@ -229,19 +176,7 @@ function LearnToSkate() {
 						Book a lesson now
 					</a>
 				</div>
-				<ul className="price-list">
-					{LESSONS.map((item) => (
-						<li key={item.name}>
-							<a href={item.href}>
-								<span>
-									<strong>{item.name}</strong>
-									<small>{item.detail}</small>
-								</span>
-								<span className="price-list__price">{item.price}</span>
-							</a>
-						</li>
-					))}
-				</ul>
+				<LessonList />
 			</div>
 		</section>
 	);
@@ -250,13 +185,13 @@ function LearnToSkate() {
 function Shop() {
 	return (
 		<section className="container band">
-			<SectionHeading action={{ label: "All Skate Shop", href: official("/shop/") }}>
+			<SectionHeading action={{ label: "All Skate Shop", href: link("/shop/") }}>
 				New in the Shop – Free UK Delivery over £85
 			</SectionHeading>
 			<ul className="shop-list">
 				{NEW_IN_SHOP.map((product) => (
 					<li key={product.path}>
-						<a href={official(product.path)}>
+						<a href={link(product.path)}>
 							<span>{product.name}</span>
 							<span className="shop-list__price">{formatPrice(product.price)}</span>
 						</a>
@@ -271,9 +206,7 @@ function OpeningTimes() {
 	return (
 		<section className="band band--alt">
 			<div className="container">
-				<SectionHeading
-					action={{ label: "Opening Times", href: official("/find-us/opening-times/") }}
-				>
+				<SectionHeading action={{ label: "Opening Times", href: link("/find-us/opening-times/") }}>
 					Opening schedule
 				</SectionHeading>
 				<Timetable />
@@ -285,22 +218,7 @@ function OpeningTimes() {
 					/>
 					<div>
 						<h3>Regular nights</h3>
-						<ul className="price-list price-list--plain">
-							{REGULAR_NIGHTS.map((night) => (
-								<li key={night.name}>
-									<a href={official(night.path)}>
-										<span>
-											<strong>{night.name}</strong>
-											<small>
-												{night.when}
-												{night.note && `. ${night.note}`}
-											</small>
-										</span>
-										<span className="price-list__price">{formatPrice(night.price)}</span>
-									</a>
-								</li>
-							))}
-						</ul>
+						<RegularNights />
 						<p className="fine-print">
 							Closed Christmas Eve, Christmas Day, Boxing Day and New Year’s Day. Session times only
 							change for private events.
@@ -313,50 +231,19 @@ function OpeningTimes() {
 }
 
 function FindUs() {
-	const { latitude, longitude } = ADDRESS;
-	const box = [longitude - 0.008, latitude - 0.0035, longitude + 0.008, latitude + 0.0035].join(
-		",",
-	);
 	return (
 		<section className="container band find-us">
 			<div>
-				<SectionHeading action={{ label: "Find Us", href: official("/find-us/") }}>
+				<SectionHeading action={{ label: "Find Us", href: link("/find-us/") }}>
 					Find Us
 				</SectionHeading>
-				<address>
-					<strong>{ADDRESS.name}</strong>
-					{ADDRESS_LINES.map((line) => (
-						<span key={line}>{line}</span>
-					))}
-				</address>
-				<dl className="transport">
-					<dt>Tube</dt>
-					<dd>
-						{TRANSPORT.tube.lines.map((line) => (
-							<span
-								key={line.name}
-								className="tube-line"
-								style={{ "--line-colour": line.colour, "--line-ink": line.ink }}
-							>
-								{line.name}
-							</span>
-						))}
-						<span>{TRANSPORT.tube.stations.join(" · ")}</span>
-					</dd>
-					<dt>Bus</dt>
-					<dd>{TRANSPORT.bus.join(", ")}</dd>
-				</dl>
-				<a
-					className="button button--light"
-					href={`https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`}
-				>
+				<ParkAddress />
+				<Transport />
+				<a className="button button--light" href={DIRECTIONS_URL}>
 					Get directions
 				</a>
 			</div>
-			<MapEmbed
-				title="Map showing BAYSIXTY6 Skate Park on Acklam Road"
-				src={`https://www.openstreetmap.org/export/embed.html?bbox=${box}&layer=mapnik&marker=${latitude},${longitude}`}
-			/>
+			<ParkMap />
 		</section>
 	);
 }
@@ -366,7 +253,7 @@ function About() {
 		<section className="band band--alt">
 			<div className="container about">
 				<div>
-					<SectionHeading action={{ label: "About Us", href: official("/about/") }}>
+					<SectionHeading action={{ label: "About Us", href: link("/about/") }}>
 						About
 					</SectionHeading>
 					<p>
@@ -378,12 +265,12 @@ function About() {
 					<p>
 						BAYSIXTY6 operates as a not-for-profit and is applying for charity registration. Our
 						goals are to develop further our subsidies and{" "}
-						<a href={official("/skate-academy/")}>teaching programmes</a>, maintain and develop our
+						<a href={link("/skate-academy/")}>teaching programmes</a>, maintain and develop our
 						public/private partnerships, continue to provide children, youth and people of all ages
 						and backgrounds top class sporting and recreational facilities where they can mix and
 						socialise in a safe, supervised environment.
 					</p>
-					<a href={official("/charity/")}>Read more</a>
+					<a href={link("/charity/")}>Read more</a>
 				</div>
 				<div className="about__instagram">
 					<h3>@baysixty6_skatepark</h3>

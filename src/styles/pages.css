@@ -1,0 +1,203 @@
+/* Information pages: Find Us, Opening Times, Prices, Rules and the rest. */
+@layer pages {
+	.page {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 240px;
+		gap: 56px;
+		padding-block: 10px clamp(36px, 5vw, 60px);
+
+		@media (width < 900px) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 36px;
+		}
+	}
+
+	.page__image {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		margin-bottom: 24px;
+		object-fit: cover;
+	}
+
+	/* The "More info" menu beside the text, as on the current site. */
+	.page__more {
+		align-self: start;
+		padding-top: 16px;
+		border-top: 2px solid var(--navy);
+		font-size: 15px;
+
+		& h2 {
+			font-size: 18px;
+		}
+
+		& li + li {
+			border-top: 1px solid var(--line);
+		}
+
+		& a {
+			display: block;
+			padding-block: 8px;
+			color: var(--text);
+			text-decoration: none;
+		}
+
+		& a:hover,
+		& a[aria-current="page"] {
+			color: var(--navy);
+		}
+
+		& a[aria-current="page"] {
+			font-weight: 700;
+		}
+	}
+
+	.prose {
+		& h2 {
+			margin-top: 1.7em;
+			font-size: 24px;
+		}
+
+		& h3 {
+			margin-top: 1.5em;
+		}
+
+		& > :first-child {
+			margin-top: 0;
+		}
+
+		& ul:not([class]),
+		& .columns {
+			margin: 0 0 1em;
+			padding-left: 1.2em;
+			list-style: square;
+
+			& li + li {
+				margin-top: 0.35em;
+			}
+
+			& li::marker {
+				color: var(--teal);
+			}
+		}
+
+		& .columns {
+			columns: 2;
+			column-gap: 40px;
+
+			@media (width < 560px) {
+				columns: 1;
+			}
+		}
+
+		& .numbered {
+			margin: 0 0 1.6em;
+			padding-left: 1.5em;
+			list-style: decimal;
+
+			& li + li {
+				margin-top: 0.6em;
+			}
+
+			& li::marker {
+				color: var(--navy);
+				font-weight: 700;
+			}
+		}
+
+		& .timetable,
+		& .price-list {
+			margin-bottom: 1.2em;
+		}
+
+		/* The column is narrower here than on the home page: fit all seven days without scrolling. */
+		& .timetable :is(th, td) {
+			padding-inline: 7px;
+		}
+	}
+
+	/* Short label and value pairs: when, how much, who for. */
+	.facts {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		gap: 10px 28px;
+		margin: 0 0 1.3em;
+		padding: 18px 22px;
+		border: 1px solid var(--line);
+		background: var(--paper-alt);
+
+		& dt {
+			color: var(--ink);
+			font-weight: 700;
+		}
+
+		& dd {
+			margin: 0;
+		}
+
+		@media (width < 560px) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2px;
+
+			& dd {
+				margin-bottom: 10px;
+			}
+		}
+	}
+
+	.price-table {
+		width: 100%;
+		margin: 0 0 1.6em;
+		border-collapse: collapse;
+
+		& caption {
+			padding-bottom: 8px;
+			color: var(--heading);
+			font-size: 20px;
+			font-stretch: 75%;
+			font-weight: 700;
+			text-align: left;
+		}
+
+		& th,
+		& td {
+			padding: 11px 0;
+			border-block: 1px solid var(--line);
+			vertical-align: top;
+		}
+
+		& th {
+			padding-right: 16px;
+			color: var(--ink);
+			font-weight: 600;
+			text-align: left;
+		}
+
+		& th a {
+			text-decoration: none;
+		}
+
+		& th small {
+			display: block;
+			color: var(--meta);
+			font-weight: 400;
+		}
+
+		& td {
+			color: var(--navy);
+			font-size: 19px;
+			font-stretch: 75%;
+			font-weight: 700;
+			text-align: right;
+			white-space: nowrap;
+		}
+	}
+
+	.find-us--page {
+		margin-bottom: 2.2em;
+	}
+
+	.park-address {
+		display: grid;
+		margin-bottom: 18px;
+	}
+}

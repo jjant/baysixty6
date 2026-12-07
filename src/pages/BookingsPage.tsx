@@ -1,10 +1,9 @@
 import { Breadcrumb } from "../components/Breadcrumb.tsx";
+import { RegularNights } from "../components/RegularNights.tsx";
 import { SectionHeading } from "../components/SectionHeading.tsx";
 import { SessionList } from "../components/SessionList.tsx";
 import { Timetable } from "../components/Timetable.tsx";
 import { BOOKING_SLUGS, bookable, CATEGORY_LABEL, type Category } from "../data/bookings.ts";
-import { official, REGULAR_NIGHTS } from "../data/site.ts";
-import { formatPrice } from "../lib/money.ts";
 import { BOOKING_WINDOW_DAYS } from "../lib/schedule.ts";
 import { BookingCard } from "./BookingPage.tsx";
 
@@ -48,22 +47,7 @@ export function BookingsPage() {
 			<section className="band band--alt">
 				<div className="container">
 					<SectionHeading id="regular-nights">Regular nights</SectionHeading>
-					<ul className="price-list price-list--plain price-list--columns">
-						{REGULAR_NIGHTS.map((night) => (
-							<li key={night.name}>
-								<a href={official(night.path)}>
-									<span>
-										<strong>{night.name}</strong>
-										<small>
-											{night.when}
-											{night.note && `. ${night.note}`}
-										</small>
-									</span>
-									<span className="price-list__price">{formatPrice(night.price)}</span>
-								</a>
-							</li>
-						))}
-					</ul>
+					<RegularNights columns />
 					<SectionHeading>Opening schedule</SectionHeading>
 					<Timetable />
 				</div>

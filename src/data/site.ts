@@ -26,6 +26,13 @@ export const ADDRESS_LINES = [
 	ADDRESS.postcode,
 ] as const;
 
+/** The park's reception desk. */
+export const PHONE = {
+	label: "020 8969 4669",
+	international: "+44 20 8969 4669",
+	href: "tel:+442089694669",
+} as const;
+
 export const TRANSPORT = {
 	tube: {
 		lines: [
@@ -281,3 +288,22 @@ export const REGULAR_NIGHTS: readonly RegularNight[] = [
 		path: "/product/old-man-nite/",
 	},
 ];
+
+export interface HireItem {
+	readonly name: string;
+	readonly note?: string;
+	readonly price: Pence;
+}
+
+/** Equipment hire at reception, from the park's hire page and hire products. */
+export const EQUIPMENT_HIRE: readonly HireItem[] = [
+	{ name: "Skateboard", price: pounds(5) },
+	{ name: "Scooter", note: "Park ready", price: pounds(5) },
+	{ name: "Helmet", price: pounds(3) },
+	{ name: "Pad Pack", price: pounds(3) },
+	{ name: "Pro-Tec-tion Pack", note: "Helmet and pads", price: pounds(5) },
+	{ name: "Hire Pack", note: "Skateboard, helmet and pads", price: pounds(10) },
+];
+
+/** Returned when the equipment comes back. */
+export const HIRE_DEPOSIT: Pence = pounds(10);

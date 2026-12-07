@@ -6,7 +6,7 @@ export function NotFoundPage() {
 		<div className="container page-head not-found">
 			<h1>Page not found</h1>
 			<p className="lead">
-				This prototype covers the home page and the booking pages. Everything else lives on{" "}
+				This page has not been rebuilt here yet. It may still exist on{" "}
 				<a href={OFFICIAL_SITE}>baysixty6.com</a>.
 			</p>
 			<p>

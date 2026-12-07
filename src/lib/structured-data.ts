@@ -3,7 +3,7 @@
  * Plain functions over the same data the pages draw, so the two cannot drift apart.
  */
 import { type BookingSlug, bookable, bookables, CATEGORY_LABEL } from "../data/bookings.ts";
-import { ADDRESS, INSTAGRAM } from "../data/site.ts";
+import { ADDRESS, INSTAGRAM, PHONE } from "../data/site.ts";
 import { formatPrice, type Pence } from "./money.ts";
 import { WEEKLY_HOURS } from "./schedule.ts";
 import { type Minutes, WEEKDAYS, type Weekday } from "./time.ts";
@@ -70,6 +70,7 @@ export function parkSchema({ url, image }: PageRef, description: string): Schema
 		description,
 		url,
 		image,
+		telephone: PHONE.international,
 		address: {
 			"@type": "PostalAddress",
 			streetAddress: ADDRESS.street,
