@@ -1,6 +1,7 @@
 /**
  * Turns the client build into static pages: renders every route to HTML with the
- * server build and writes one `index.html` per route, plus `404.html` for GitHub Pages.
+ * server build and writes one `index.html` per route, plus `404.html` for GitHub Pages
+ * and, when the build is meant to be indexed, `robots.txt` and `sitemap.xml`.
  */
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -12,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const clientDir = join(root, "dist");
 const serverDir = join(root, "dist-server");
 
-const { render, PAGE_ROUTES, pageKey, toPath } = (await import(
+const { render, crawlerFiles, PAGE_ROUTES, pageKey, toPath } = (await import(
 	pathToFileURL(join(serverDir, "entry-server.js")).href
 )) as ServerEntry;
 
@@ -41,5 +42,14 @@ for (const route of PAGE_ROUTES) {
 }
 await writePage(join(clientDir, "404.html"), { name: "notFound" });
 
+const extras = crawlerFiles();
+for (const { path, content } of extras) {
+	await writeFile(join(clientDir, path), content);
+}
+
 await rm(serverDir, { recursive: true, force: true });
-console.log(`Prerendered ${PAGE_ROUTES.length} pages and 404.html`);
+console.log(
+	[`Prerendered ${PAGE_ROUTES.length} pages and 404.html`, ...extras.map(({ path }) => path)].join(
+		", ",
+	),
+);
