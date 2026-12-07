@@ -9,10 +9,22 @@ export const INSTAGRAM = "https://www.instagram.com/baysixty6_skatepark/";
 
 export const ADDRESS = {
 	name: "BAYSIXTY6 Skate Park",
-	lines: ["Bay 66, Acklam Road", "North Kensington", "London", "W10 5YU"],
+	street: "Bay 66, Acklam Road",
+	district: "North Kensington",
+	city: "London",
+	postcode: "W10 5YU",
+	country: "GB",
 	latitude: 51.520663,
 	longitude: -0.204947,
 } as const;
+
+/** The address as it is written on an envelope, one line each. */
+export const ADDRESS_LINES = [
+	ADDRESS.street,
+	ADDRESS.district,
+	ADDRESS.city,
+	ADDRESS.postcode,
+] as const;
 
 export const TRANSPORT = {
 	tube: {

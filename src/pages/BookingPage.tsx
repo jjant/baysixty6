@@ -1,6 +1,9 @@
 import { BookingPanel } from "../components/BookingPanel.tsx";
+import { Breadcrumb, type BreadcrumbItem } from "../components/Breadcrumb.tsx";
+import { JsonLd } from "../components/JsonLd.tsx";
 import { Picture } from "../components/Picture.tsx";
 import { SectionHeading } from "../components/SectionHeading.tsx";
+import { absoluteUrl } from "../config.ts";
 import {
 	BOOKING_SLUGS,
 	type BookingSlug,
@@ -10,28 +13,18 @@ import {
 } from "../data/bookings.ts";
 import { photos } from "../data/photos.ts";
 import { formatPrice } from "../lib/money.ts";
+import { bookingSchema } from "../lib/structured-data.ts";
 import { href } from "../routes.ts";
 
-function Breadcrumb({ slug }: { slug: BookingSlug }) {
+function trail(slug: BookingSlug): BreadcrumbItem[] {
 	const item = bookable(slug);
 	const bookings = href({ name: "bookings" });
-	return (
-		<nav className="breadcrumb" aria-label="Breadcrumb">
-			<ol>
-				<li>
-					<a href={href({ name: "home" })}>Home</a>
-				</li>
-				<li>
-					<a href={bookings}>Bookings</a>
-				</li>
-				<li>
-					<a href={`${bookings}#${item.category}`}>{CATEGORY_LABEL[item.category]}</a>
-				</li>
-				<li>{item.group}</li>
-				<li aria-current="page">{item.title}</li>
-			</ol>
-		</nav>
-	);
+	return [
+		{ label: "Bookings", href: bookings },
+		{ label: CATEGORY_LABEL[item.category], href: `${bookings}#${item.category}` },
+		{ label: item.group },
+		{ label: item.title },
+	];
 }
 
 export function BookingCard({ slug }: { slug: BookingSlug }) {
@@ -78,10 +71,16 @@ function Related({ slug }: { slug: BookingSlug }) {
 
 export function BookingPage({ slug }: { slug: BookingSlug }) {
 	const item = bookable(slug);
+	const photo = photos[item.photo];
+	const page = {
+		url: absoluteUrl(href({ name: "booking", slug })),
+		image: absoluteUrl(photo.share),
+	};
 	return (
 		<>
+			<JsonLd schema={bookingSchema(slug, page)} />
 			<div className="container booking">
-				<Breadcrumb slug={slug} />
+				<Breadcrumb trail={trail(slug)} />
 				<header className="booking__head">
 					<h1>{item.title}</h1>
 					<p className="lead">{item.summary}</p>
@@ -89,7 +88,7 @@ export function BookingPage({ slug }: { slug: BookingSlug }) {
 				<div className="booking__layout">
 					<article className="booking__main">
 						<Picture
-							photo={photos[item.photo]}
+							photo={photo}
 							sizes="(min-width: 900px) 60vw, 100vw"
 							priority
 							className="booking__image"

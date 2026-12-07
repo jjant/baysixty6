@@ -29,7 +29,8 @@ interface Hours {
 	readonly close: Minutes;
 }
 
-const WEEKLY_HOURS = {
+/** Regular opening hours. Some Fridays run an hour later: see `hoursOn`. */
+export const WEEKLY_HOURS = {
 	mon: { open: at(12), close: at(21) },
 	tue: { open: at(12), close: at(22) },
 	wed: { open: at(12), close: at(22) },

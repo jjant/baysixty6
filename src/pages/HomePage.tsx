@@ -1,14 +1,17 @@
+import { JsonLd } from "../components/JsonLd.tsx";
 import { MapEmbed } from "../components/MapEmbed.tsx";
 import { OpenStatus } from "../components/OpenStatus.tsx";
 import { Picture } from "../components/Picture.tsx";
 import { SectionHeading } from "../components/SectionHeading.tsx";
 import { SessionList } from "../components/SessionList.tsx";
 import { Timetable } from "../components/Timetable.tsx";
+import { absoluteUrl } from "../config.ts";
 import { type BookingSlug, bookable } from "../data/bookings.ts";
 import { photos } from "../data/photos.ts";
 import {
 	ACCOUNT_LINKS,
 	ADDRESS,
+	ADDRESS_LINES,
 	INSTAGRAM,
 	NEW_IN_SHOP,
 	official,
@@ -18,16 +21,18 @@ import {
 	TRANSPORT,
 } from "../data/site.ts";
 import { formatPrice } from "../lib/money.ts";
-import { href } from "../routes.ts";
+import { parkSchema, siteSchema } from "../lib/structured-data.ts";
+import { href, pageMeta, SITE_NAME } from "../routes.ts";
 
-/** The hero is the largest thing painted on load; the prerender step preloads this exact image. */
-export const HERO_PHOTO = photos.daylight;
-export const HERO_SIZES = "100vw";
+const page = {
+	url: absoluteUrl(href({ name: "home" })),
+	image: absoluteUrl(photos.daylight.share),
+};
 
 function Hero() {
 	return (
 		<section className="hero" aria-labelledby="hero-title">
-			<Picture photo={HERO_PHOTO} sizes={HERO_SIZES} priority className="hero__image" />
+			<Picture photo={photos.daylight} sizes="100vw" priority className="hero__image" />
 			<div className="container hero__caption">
 				<h1 id="hero-title">BAYSIXTY6 Skate Park – London</h1>
 				<p>
@@ -320,7 +325,7 @@ function FindUs() {
 				</SectionHeading>
 				<address>
 					<strong>{ADDRESS.name}</strong>
-					{ADDRESS.lines.map((line) => (
+					{ADDRESS_LINES.map((line) => (
 						<span key={line}>{line}</span>
 					))}
 				</address>
@@ -398,6 +403,8 @@ function About() {
 export function HomePage() {
 	return (
 		<>
+			<JsonLd schema={siteSchema(page.url, SITE_NAME)} />
+			<JsonLd schema={parkSchema(page, pageMeta({ name: "home" }).description)} />
 			<Hero />
 			<Promos />
 			<BookAndJoin />

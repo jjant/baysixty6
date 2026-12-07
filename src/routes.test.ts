@@ -30,7 +30,9 @@ describe("routes", () => {
 		expect(href({ name: "bookings" })).toBe(`${base}product-category/bookings/`);
 		expect(matchLocation(base.replace(/\/$/, ""))).toEqual({ name: "home" });
 		expect(matchLocation(`${base}product-category/bookings/`)).toEqual({ name: "bookings" });
-		expect(matchLocation("/somewhere-else/product-category/bookings/")).toEqual({ name: "notFound" });
+		expect(matchLocation("/somewhere-else/product-category/bookings/")).toEqual({
+			name: "notFound",
+		});
 	});
 
 	it("gives every page a distinct title", () => {

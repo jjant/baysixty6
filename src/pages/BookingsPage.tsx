@@ -1,3 +1,4 @@
+import { Breadcrumb } from "../components/Breadcrumb.tsx";
 import { SectionHeading } from "../components/SectionHeading.tsx";
 import { SessionList } from "../components/SessionList.tsx";
 import { Timetable } from "../components/Timetable.tsx";
@@ -5,7 +6,6 @@ import { BOOKING_SLUGS, bookable, CATEGORY_LABEL, type Category } from "../data/
 import { official, REGULAR_NIGHTS } from "../data/site.ts";
 import { formatPrice } from "../lib/money.ts";
 import { BOOKING_WINDOW_DAYS } from "../lib/schedule.ts";
-import { href } from "../routes.ts";
 import { BookingCard } from "./BookingPage.tsx";
 
 const INTRO = {
@@ -32,14 +32,7 @@ export function BookingsPage() {
 	return (
 		<>
 			<div className="container page-head">
-				<nav className="breadcrumb" aria-label="Breadcrumb">
-					<ol>
-						<li>
-							<a href={href({ name: "home" })}>Home</a>
-						</li>
-						<li aria-current="page">Bookings</li>
-					</ol>
-				</nav>
+				<Breadcrumb trail={[{ label: "Bookings" }]} />
 				<h1>Bookings</h1>
 				<p className="lead">
 					{BOOKING_WINDOW_DAYS} days and our monthly events available now. Book ahead and save time
