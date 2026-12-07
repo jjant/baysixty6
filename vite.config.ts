@@ -3,8 +3,11 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { imagetools } from "vite-imagetools";
 
-// The site is served from https://jjant.github.io/baysixty6/
-const base = "/baysixty6/";
+// The preview is served from https://jjant.github.io/baysixty6/. Set BASE_PATH=/ to build for a domain root.
+const base = process.env["BASE_PATH"] ?? "/baysixty6/";
+if (!base.startsWith("/") || !base.endsWith("/")) {
+	throw new Error(`BASE_PATH must start and end with a slash, got "${base}"`);
+}
 
 export default defineConfig({
 	base,
