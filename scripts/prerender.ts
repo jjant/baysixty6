@@ -17,9 +17,10 @@ const { render, PAGE_ROUTES, pageKey, toPath } = (await import(
 )) as ServerEntry;
 
 const ROOT_TAG = '<div id="root">';
+const HEAD_MARKER = "<!--app-head-->";
 
 const template = await readFile(join(clientDir, "index.html"), "utf8");
-for (const marker of ["<!--app-head-->", "<!--app-html-->", ROOT_TAG]) {
+for (const marker of [HEAD_MARKER, "<!--app-html-->", ROOT_TAG]) {
 	if (!template.includes(marker)) throw new Error(`index.html is missing ${marker}`);
 }
 
@@ -28,7 +29,8 @@ async function writePage(file: string, route: Parameters<typeof render>[0]): Pro
 	// Function replacers: the rendered HTML may contain `$` sequences that `replace` would expand.
 	const html = template
 		.replace(ROOT_TAG, () => `<div id="root" data-page="${pageKey(route)}">`)
-		.replace("<!--app-head-->", () => page.head)
+		// The closing marker lets the client find these tags again if it has to start over.
+		.replace(HEAD_MARKER, () => `${HEAD_MARKER}\n\t\t${page.head}\n\t\t<!--/app-head-->`)
 		.replace("<!--app-html-->", () => page.html);
 	await mkdir(dirname(file), { recursive: true });
 	await writeFile(file, html);

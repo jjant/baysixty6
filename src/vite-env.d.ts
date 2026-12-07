@@ -14,3 +14,9 @@ declare module "*&as=picture" {
 	const picture: Picture;
 	export default picture;
 }
+
+// `photo.jpg?w=1200&h=630&format=jpg&as=url` resolves to the URL of one processed file.
+declare module "*&as=url" {
+	const url: string;
+	export default url;
+}

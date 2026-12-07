@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { BasketDialog } from "./components/BasketDialog.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { Header } from "./components/Header.tsx";
+import { Seo } from "./components/Seo.tsx";
 import { OFFICIAL_SITE } from "./data/site.ts";
 import { BasketDialogContext } from "./hooks/useBasket.ts";
 import { BookingPage } from "./pages/BookingPage.tsx";
@@ -29,6 +30,7 @@ export function App({ route }: { route: Route }) {
 
 	return (
 		<BasketDialogContext value={openBasket}>
+			<Seo route={route} />
 			<a className="skip-link" href="#main">
 				Skip to content
 			</a>

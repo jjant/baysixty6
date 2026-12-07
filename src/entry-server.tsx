@@ -1,36 +1,29 @@
-import fontUrl from "@fontsource-variable/open-sans/files/open-sans-latin-standard-normal.woff2?url";
 import { StrictMode } from "react";
 import { prerender } from "react-dom/static";
 import { App } from "./App.tsx";
-import { pageMeta, type Route } from "./routes.ts";
+import type { Route } from "./routes.ts";
 
 export { PAGE_ROUTES, pageKey, toPath } from "./routes.ts";
 
-const escapeHtml = (value: string): string =>
-	value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;");
-
-/** Let Chromium prerender in-site links on hover, so the next page appears instantly. */
-const speculationRules = JSON.stringify({
-	prerender: [{ where: { href_matches: `${import.meta.env.BASE_URL}*` }, eagerness: "moderate" }],
-});
-
-function head(route: Route): string {
-	const { title, description } = pageMeta(route);
-	return [
-		`<title>${escapeHtml(title)}</title>`,
-		`<meta name="description" content="${escapeHtml(description)}" />`,
-		`<link rel="preload" as="font" type="font/woff2" href="${escapeHtml(fontUrl)}" crossorigin />`,
-		`<script type="speculationrules">${speculationRules}</script>`,
-	].join("\n\t\t");
-}
-
 export interface RenderedPage {
+	/** Tags for `<head>`: title, description, canonical URL, sharing metadata, preloads. */
 	readonly head: string;
 	readonly html: string;
+}
+
+// React writes the tags it wants in `<head>` ahead of the markup when it is not rendering
+// the whole document itself. Attribute values and titles are escaped, so `<` and `>`
+// cannot appear inside one of these tags.
+const HEAD_TAG = /^(?:<title>[^<]*<\/title>|<(?:meta|link)\b[^>]*>)/;
+
+function splitHead(markup: string): RenderedPage {
+	const tags: string[] = [];
+	let html = markup;
+	for (let tag = HEAD_TAG.exec(html); tag !== null; tag = HEAD_TAG.exec(html)) {
+		tags.push(tag[0]);
+		html = html.slice(tag[0].length);
+	}
+	return { head: tags.join("\n\t\t"), html };
 }
 
 export async function render(route: Route): Promise<RenderedPage> {
@@ -39,5 +32,7 @@ export async function render(route: Route): Promise<RenderedPage> {
 			<App route={route} />
 		</StrictMode>,
 	);
-	return { head: head(route), html: await new Response(prelude).text() };
+	const page = splitHead(await new Response(prelude).text());
+	if (!page.head.includes("<title>")) throw new Error("The page rendered without a <title>");
+	return page;
 }

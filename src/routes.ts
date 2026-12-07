@@ -63,7 +63,7 @@ export interface PageMeta {
 	readonly description: string;
 }
 
-const SITE_NAME = "BAYSIXTY6 Skate Park";
+export const SITE_NAME = "BAYSIXTY6 Skate Park";
 
 export function pageMeta(route: Route): PageMeta {
 	switch (route.name) {
