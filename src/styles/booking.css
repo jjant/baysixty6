@@ -1,0 +1,308 @@
+@layer pages {
+	.booking {
+		padding-top: 22px;
+	}
+
+	.booking__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 390px;
+		align-items: start;
+		gap: 48px;
+
+		@media (width < 990px) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 28px;
+		}
+	}
+
+	.booking__head h1 {
+		margin-bottom: 8px;
+	}
+
+	.booking__image {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		margin-bottom: 26px;
+		object-fit: cover;
+	}
+
+	.booking__details {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 20px 36px;
+		margin-bottom: 20px;
+
+		& h2 {
+			margin-bottom: 8px;
+			padding-bottom: 8px;
+			border-bottom: 1px solid var(--line);
+			font-size: 20px;
+		}
+
+		& ul {
+			padding-left: 18px;
+			list-style: square;
+		}
+
+		& li {
+			padding-block: 2px;
+		}
+
+		& li::marker {
+			color: var(--teal);
+		}
+	}
+
+	.booking__note {
+		padding: 10px 14px;
+		border-left: 3px solid var(--teal);
+		background: #f1f9f8;
+		color: var(--ink);
+		font-size: 14.5px;
+	}
+
+	/* On wide screens the panel follows the reader down the page. */
+	.booking__aside {
+		@media (width >= 990px) {
+			position: sticky;
+			top: calc(var(--masthead-height) + 20px);
+		}
+
+		/* On phones, price and date come before the description. */
+		@media (width < 990px) {
+			order: -1;
+		}
+	}
+
+	.panel {
+		padding: 20px 22px 22px;
+		border: 1px solid var(--line);
+		border-top: 4px solid var(--session-colour);
+		background: var(--paper);
+
+		& p {
+			margin: 0;
+		}
+	}
+
+	.panel__price {
+		display: flex;
+		align-items: baseline;
+		gap: 7px;
+		color: var(--meta);
+
+		& strong {
+			font-size: 42px;
+			font-stretch: 75%;
+			line-height: 1;
+		}
+	}
+
+	.panel__door {
+		margin-top: 4px;
+		color: var(--meta);
+		font-size: 13.5px;
+	}
+
+	.panel__when {
+		margin-block: 12px 16px;
+		padding-bottom: 16px;
+		border-bottom: 1px solid var(--line);
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	.panel__empty {
+		padding-block: 6px 16px;
+		font-size: 14.5px;
+	}
+
+	/* Roughly the height of the form, so the page does not jump when the dates arrive. */
+	.panel__empty--pending {
+		min-height: 330px;
+		color: var(--meta);
+	}
+
+	.panel__form {
+		display: grid;
+		gap: 16px;
+	}
+
+	.choices legend {
+		margin-bottom: 6px;
+		padding: 0;
+		color: var(--ink);
+		font-size: 13.5px;
+		font-weight: 700;
+	}
+
+	.choices__grid {
+		display: grid;
+		gap: 6px;
+	}
+
+	.choices__grid--dates {
+		grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+	}
+
+	.choice {
+		position: relative;
+		cursor: pointer;
+
+		& input {
+			position: absolute;
+			inset: 0;
+			opacity: 0;
+			cursor: pointer;
+		}
+
+		& span {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 6px 4px;
+			border: 1px solid #cfcfcf;
+			border-radius: var(--radius);
+			line-height: 1.25;
+		}
+
+		& small {
+			color: var(--meta);
+			font-size: 12px;
+		}
+
+		& strong {
+			font-size: 17px;
+		}
+
+		&:hover span {
+			border-color: var(--navy);
+		}
+
+		& input:checked + span {
+			border-color: var(--navy);
+			background: var(--navy);
+
+			& strong,
+			& small {
+				color: #fff;
+			}
+		}
+
+		& input:focus-visible + span {
+			outline: 2px solid var(--teal);
+			outline-offset: 2px;
+		}
+	}
+
+	.choice--time span {
+		flex-direction: row;
+		justify-content: space-between;
+		padding: 9px 12px;
+
+		& strong {
+			font-size: 15px;
+		}
+	}
+
+	.panel__slot {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 9px 12px;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--paper-alt);
+
+		& span {
+			color: var(--meta);
+			font-size: 13px;
+		}
+	}
+
+	.stepper {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.stepper__label {
+		color: var(--ink);
+		font-size: 13.5px;
+		font-weight: 700;
+
+		& small {
+			display: block;
+			color: var(--meta);
+			font-weight: 400;
+		}
+	}
+
+	.stepper__control {
+		display: flex;
+		align-items: center;
+
+		& button {
+			width: 38px;
+			height: 38px;
+			padding: 0;
+			border: 1px solid #cfcfcf;
+			border-radius: var(--radius);
+			background: var(--paper);
+			font-size: 20px;
+			line-height: 1;
+			cursor: pointer;
+		}
+
+		& button:hover:not(:disabled) {
+			border-color: var(--navy);
+			color: var(--navy);
+		}
+
+		& button:disabled {
+			color: #bdbdbd;
+			cursor: default;
+		}
+
+		& output {
+			min-width: 40px;
+			color: var(--ink);
+			font-weight: 700;
+			text-align: center;
+		}
+	}
+
+	.panel__total {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		padding-top: 14px;
+		border-top: 1px solid var(--line);
+		color: var(--ink);
+
+		& strong {
+			font-size: 26px;
+			font-stretch: 75%;
+		}
+	}
+
+	.panel__added {
+		min-height: 1.6em;
+		color: var(--open);
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.panel__members {
+		padding-top: 14px;
+		border-top: 1px solid var(--line);
+		color: var(--meta);
+		font-size: 13.5px;
+	}
+
+	.not-found {
+		padding-block: 60px 80px;
+	}
+}
